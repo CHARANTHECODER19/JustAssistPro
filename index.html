@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>JustTools – Smart Utility Platform</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+:root{
+ --bg:#f8fafc; --text:#111; --card:#fff; --primary:#1e40af;
+}
+.dark{
+ --bg:#020617; --text:#e5e7eb; --card:#1f2937; --primary:#3b82f6;
+}
+body{
+ margin:0;font-family:Arial;background:var(--bg);color:var(--text);
+}
+header{
+ background:var(--primary);color:#fff;padding:15px;text-align:center;
+}
+nav{
+ background:#020617;padding:8px;text-align:center;
+}
+nav button{
+ margin:4px;padding:8px 14px;border:none;border-radius:6px;
+ background:var(--primary);color:#fff;cursor:pointer;
+}
+section{
+ display:none;max-width:900px;margin:20px auto;
+ background:var(--card);padding:20px;border-radius:10px;
+}
+section.active{display:block}
+input,textarea,select{
+ width:100%;padding:8px;margin:6px 0;
+}
+.action{
+ padding:8px 14px;background:var(--primary);
+ color:#fff;border:none;border-radius:5px;cursor:pointer;
+}
+ul li{margin:6px 0}
+footer{
+ text-align:center;padding:10px;background:#020617;color:#fff;
+}
+.done{text-decoration:line-through;color:gray}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>JustTools</h1>
+<p>Extraordinary Tools for Real Life</p>
+<button class="action" onclick="toggleMode()">Dark / Light</button>
+</header>
+
+<nav>
+<button onclick="show('calc')">Calculator</button>
+<button onclick="show('percent')">Percentage</button>
+<button onclick="show('todo')">To-Do</button>
+<button onclick="show('resume')">Resume</button>
+<button onclick="show('invoice')">Invoice</button>
+<button onclick="show('convert')">Converter</button>
+<button onclick="show('letters')">Letters</button>
+</nav>
+
+<!-- CALCULATOR -->
+<section id="calc" class="active">
+<h2>Scientific Calculator</h2>
+<input id="calcDisp" placeholder="Enter expression e.g. sin(30)+5^2">
+<button class="action" onclick="calculate()">Calculate</button>
+<p id="calcRes"></p>
+</section>
+
+<!-- PERCENTAGE -->
+<section id="percent">
+<h2>Advanced Percentage Tools</h2>
+<input id="p1" placeholder="Value 1">
+<input id="p2" placeholder="Value 2">
+<button class="action" onclick="perc()">Difference %</button>
+<p id="pres"></p>
+</section>
+
+<!-- TODO -->
+<section id="todo">
+<h2>Smart To-Do List</h2>
+<input id="task">
+<button class="action" onclick="addTask()">Add</button>
+<ul id="tasks"></ul>
+</section>
+
+<!-- RESUME -->
+<section id="resume">
+<h2>Resume Builder</h2>
+<input placeholder="Name">
+<input placeholder="Email">
+<input placeholder="Phone">
+<textarea placeholder="Skills"></textarea>
+<textarea placeholder="Experience"></textarea>
+<button class="action" onclick="window.print()">Export PDF</button>
+</section>
+
+<!-- INVOICE -->
+<section id="invoice">
+<h2>Invoice Generator</h2>
+<input placeholder="Client Name">
+<input placeholder="Item">
+<input type="number" placeholder="Amount">
+<button class="action" onclick="window.print()">Export PDF</button>
+</section>
+
+<!-- CONVERTER -->
+<section id="convert">
+<h2>Unit Converter</h2>
+<input id="km" placeholder="Kilometers">
+<button class="action" onclick="conv()">Convert to meters</button>
+<p id="convRes"></p>
+</section>
+
+<!-- LETTERS -->
+<section id="letters">
+<h2>Office Letter</h2>
+<textarea rows="10">
+To  
+The Manager  
+
+Subject: Leave Application  
+
+Respected Sir/Madam,  
+I request leave for personal reasons.  
+
+Thanking you.
+</textarea>
+<button class="action" onclick="window.print()">Export PDF</button>
+</section>
+
+<footer>© 2025 JustTools</footer>
+
+<script>
+function show(id){
+ document.querySelectorAll("section").forEach(s=>s.classList.remove("active"));
+ document.getElementById(id).classList.add("active");
+}
+function toggleMode(){document.body.classList.toggle("dark");}
+
+// Calculator logic
+function calculate(){
+ try{
+  let exp=calcDisp.value
+   .replace(/sin/g,"Math.sin")
+   .replace(/cos/g,"Math.cos")
+   .replace(/tan/g,"Math.tan")
+   .replace(/log/g,"Math.log10")
+   .replace(/ln/g,"Math.log")
+   .replace(/\^/g,"**");
+  calcRes.innerText="Result: "+eval(exp);
+ }catch{
+  calcRes.innerText="Invalid Expression";
+ }
+}
+
+// Percentage
+function perc(){
+ pres.innerText=
+ ((Math.abs(p1.value-p2.value)/p2.value)*100).toFixed(2)+" % difference";
+}
+
+// ToDo
+function addTask(){
+ let li=document.createElement("li");
+ li.innerText=task.value;
+ li.onclick=()=>li.classList.toggle("done");
+ tasks.appendChild(li);
+ task.value="";
+}
+
+// Converter
+function conv(){
+ convRes.innerText=km.value*1000+" meters";
+}
+</script>
+
+</body>
+</html>
